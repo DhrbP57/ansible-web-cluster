@@ -1,0 +1,30 @@
+---
+- name: Install Apache and PHP
+  apt:
+    name: 
+      - apache2
+      - libapache2-mod-php
+    state: present
+    update_cache: yes
+
+- name: Install network tools
+  apt:
+    name: [iproute2, iputils-ping]
+    state: present
+
+- name: Deploy page from template
+  template:
+    src: index.php.j2
+    dest: /var/www/html/index.php
+    owner: www-data
+    group: www-data
+    mode: '0644'
+  notify: Restart Apache
+
+- name: Start Apache without systemd (Docker workaround)
+  command: apache2ctl start
+  register: apache_res
+  failed_when: 
+    - apache_res.rc != 0 
+    - "'already running' not in apache_res.stderr"
+  changed_when: "'starting' in apache_res.stdout"

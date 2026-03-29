@@ -1,0 +1,10 @@
+---
+
+- hosts: all
+  become: true
+  tasks:
+
+  - name: Remove default index.html file
+    file:
+      path: /var/www/html/index.html
+      state: absent

@@ -1,0 +1,20 @@
+global
+   daemon
+   maxconn 4096
+
+defaults
+   mode http
+   timeout connect 5000ms
+   timeout client 50000ms
+   timeout server 50000ms
+
+frontend http_front
+   bind *:80
+   default_backend http_back
+
+backend http_back
+   balance roundrobin
+   # Loop to generate list of servers from webservers group
+   {% for host in groups['webservers'] %}
+   server {{ host }} {{ hostvars[host]['ansible_default_ipv4']['address'] }}:80 check
+   {% endfor %}

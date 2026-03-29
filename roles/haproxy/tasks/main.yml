@@ -1,0 +1,19 @@
+---
+- name: Install HAProxy
+  apt:
+    name: haproxy
+    state: present
+
+- name: Configure HAProxy from template
+  template:
+    src: haproxy.cfg.j2
+    dest: /etc/haproxy/haproxy.cfg
+  notify: restart haproxy
+
+- name: Start HAProxy (Docker workaround)
+  command: service haproxy start
+  register: haproxy_res
+  failed_when: 
+    - haproxy_res.rc != 0 
+    - "'already running' not in haproxy_res.stderr"
+  changed_when: "'Starting' in haproxy_res.stdout"

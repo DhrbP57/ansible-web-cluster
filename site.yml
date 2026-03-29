@@ -1,0 +1,13 @@
+- hosts: all
+  become: true
+  tasks:
+    - name: Update cache (optional)
+      apt: { update_cache: yes }
+
+- hosts: webservers
+  roles:
+    - webserver
+
+- hosts: loadbalancer
+  roles:
+    - haproxy

@@ -1,0 +1,6 @@
+[webservers]
+server-u20
+server-u24
+
+[loadbalancer]
+server-debian

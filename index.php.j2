@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ansible Dashboard - {{ ansible_hostname }}</title>
+    <style>
+        body { font-family: sans-serif; background: #2c3e50; color: white; text-align: center; padding: 50px; }
+        .info-card { background: #34495e; padding: 20px; border-radius: 10px; display: inline-block; border: 1px solid #1abc9c; }
+        h1 { color: #1abc9c; }
+    </style>
+</head>
+<body>
+    <div class="info-card">
+        <h1>Web Server is Running!</h1>
+        <p>Hostname: <strong>{{ ansible_hostname }}</strong></p>
+        <p>Operating System: <strong>{{ ansible_distribution }} {{ ansible_distribution_version }}</strong></p>      
+        <p>IPv4 Address: <strong>{{ ansible_default_ipv4.address }}</strong></p>
+        <p>Netmask: <strong>{{ ansible_default_ipv4.netmask }}</strong></p>
+        <p>Architecture: <strong>{{ ansible_architecture }}</strong></p>
+        <p>Total RAM: <strong>{{ ansible_memtotal_mb }} MB</strong></p>
+        <hr>
+        <p>Current Server Time (PHP): <strong><?php echo date('H:i:s'); ?></strong></p>
+    </div>
+</body>
+</html>
